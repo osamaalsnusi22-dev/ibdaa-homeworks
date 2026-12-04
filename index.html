@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>الإبداع في اللغة العربية — أ/ أسامة السنوسي</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1D36'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='38' fill='%23F0CB5A'%3E%D8%B6%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy-950: #071324;
+      --navy-900: #0F2747;
+      --navy-800: #15345E;
+      --gold-500: #C9A227;
+      --gold-300: #F0CB5A;
+      --sky-400: #38BDF8;
+      --emerald-400: #34D399;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.24;
+    }
+
+    .orb--gold {
+      width: 48vw;
+      height: 48vw;
+      top: -18vw;
+      right: -12vw;
+      background: radial-gradient(circle, rgba(240, 203, 90, 0.52) 0%, transparent 70%);
+    }
+
+    .orb--sky {
+      width: 44vw;
+      height: 44vw;
+      bottom: -18vw;
+      left: -12vw;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, transparent 70%);
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 640px);
+      margin: 24px 0;
+      padding: 34px 28px;
+      border-radius: 26px;
+      background: rgba(9, 23, 44, 0.86);
+      border: 1.5px solid rgba(240, 203, 90, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+      text-align: center;
+    }
+
+    .crest {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(240, 203, 90, 0.25), rgba(15, 39, 71, 0.92));
+      border: 2px solid var(--gold-300);
+      box-shadow: 0 0 28px rgba(240, 203, 90, 0.28);
+      font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--gold-300);
+    }
+
+    .brand-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 800;
+      color: var(--gold-300);
+      line-height: 1.4;
+    }
+
+    .brand-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    .sep {
+      color: var(--gold-500);
+    }
+
+    .welcome-box {
+      padding: 18px 18px;
+      border-radius: 18px;
+      background: rgba(15, 39, 71, 0.58);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .welcome-box strong {
+      color: var(--text-primary);
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .steps li {
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .steps li strong {
+      color: var(--gold-300);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--emerald-400);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb orb--gold"></div>
+    <div class="orb orb--sky"></div>
+  </div>
+
+  <main class="card">
+    <div class="crest" aria-hidden="true">ض</div>
+    <h1 class="brand-title">الإبداع في اللغة العربية</h1>
+    <div class="brand-sub">
+      <span>أ/ أسامة السنوسي</span>
+      <span class="sep" aria-hidden="true">•</span>
+      <span dir="ltr" style="unicode-bidi: isolate;">+201060549527</span>
+    </div>
+
+    <div class="welcome-box">
+      مرحبًا بكم أبنائي وبناتي الطلاب في <strong>بوابة الواجبات التفاعلية</strong>.<br />
+      لحل واجب صفّك، افتح <strong>الرابط المباشر</strong> الذي أرسله لك الأستاذ على واتساب أو تيليجرام.
+    </div>
+
+    <ul class="steps">
+      <li><strong>١-</strong> ادخل من الرابط المخصّص لصفّك كما وصلك من المعلم.</li>
+      <li><strong>٢-</strong> اكتب <strong>اسمك الثلاثي</strong> كاملًا قبل بدء الحل ليظهر في الشهادة.</li>
+      <li><strong>٣-</strong> بعد إتمام الواجب، أرسل نتيجتك إلى الأستاذ عبر زر واتساب داخل الصفحة.</li>
+    </ul>
+
+    <div class="footer-note">✨ مع تمنياتي لكم بالتوفيق والتميّز الدائم ✨</div>
+  </main>
+</body>
+</html>
