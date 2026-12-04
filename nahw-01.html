@@ -541,6 +541,32 @@ html, body {
   color: var(--text-primary);
 }
 
+.verse-couplet-showcase {
+  width: 100%;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.q-stem-body {
+  width: 100%;
+  line-height: 1.68;
+}
+
+.verse-inline-intro {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(240, 203, 90, 0.14);
+  border: 1px solid rgba(240, 203, 90, 0.35);
+  font-size: 0.86rem;
+  color: var(--gold-300);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
 .verse-inline-tail {
   display: block;
   margin-top: 8px;
@@ -554,15 +580,15 @@ html, body {
   align-items: center;
   gap: clamp(10px, 2.2vw, 24px);
   width: 100%;
-  margin: 12px 0;
-  padding: clamp(14px, 2.5vw, 22px) clamp(14px, 3vw, 26px);
+  margin: 0;
+  padding: clamp(14px, 2.4vw, 20px) clamp(14px, 3vw, 24px);
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.13) 0%, rgba(15, 39, 71, 0.72) 50%, rgba(201, 162, 39, 0.11) 100%);
-  border: 1.5px solid rgba(240, 203, 90, 0.42);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 245, 200, 0.16);
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(15, 39, 71, 0.78) 50%, rgba(201, 162, 39, 0.12) 100%);
+  border: 1.5px solid rgba(240, 203, 90, 0.48);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 245, 200, 0.16);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.24rem, 3vw, 1.85rem);
+  font-size: clamp(1.22rem, 2.9vw, 1.82rem);
   line-height: 1.72;
 }
 
@@ -577,30 +603,41 @@ html, body {
 }
 
 .verse-inline-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--gold-300);
-  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
-  text-shadow: 0 0 16px rgba(240, 203, 90, 0.75);
+  filter: drop-shadow(0 0 10px rgba(240, 203, 90, 0.72));
   justify-self: center;
+  flex-shrink: 0;
 }
 
-@media (max-width: 639px) {
+.verse-star-svg {
+  width: clamp(16px, 2.2vw, 20px);
+  height: clamp(16px, 2.2vw, 20px);
+  display: block;
+}
+
+.btn-svg-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@media (max-width: 540px) {
   .verse-inline-couplet {
     grid-template-columns: 1fr;
     gap: 6px;
     padding: 14px 14px;
-    font-size: clamp(1.18rem, 5.2vw, 1.46rem);
+    font-size: clamp(1.16rem, 5vw, 1.44rem);
   }
   .verse-inline-sadr {
     text-align: right;
-    padding-left: 12px;
+    padding-left: 8px;
   }
   .verse-inline-ajuz {
     text-align: left;
-    padding-right: 12px;
-  }
-  .verse-inline-star {
-    font-size: 1rem;
-    line-height: 1;
+    padding-right: 8px;
   }
 }
 
@@ -802,6 +839,24 @@ html, body {
   margin-bottom: 20px;
 }
 
+.cert-loading-state {
+  width: 100%;
+  max-width: 760px;
+  padding: 28px 18px;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(240, 203, 90, 0.42);
+  background: rgba(15, 39, 71, 0.48);
+  color: var(--gold-300);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cert-loading-state[hidden],
+.cert-preview-img[hidden] {
+  display: none !important;
+}
+
 .cert-preview-img {
   width: 100%;
   max-width: 760px;
@@ -809,7 +864,13 @@ html, body {
   border-radius: 16px;
   border: 2px solid rgba(240, 203, 90, 0.55);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
-  display: block;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cert-preview-img.is-ready {
+  opacity: 1;
 }
 
 .result-actions {
@@ -958,7 +1019,13 @@ html, body {
           <div id="resumeText" style="font-weight:700; color:#6EE7B7;"></div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
             <button id="resumeContinueBtn" class="cta-btn cta-btn--emerald" type="button" style="padding:9px 20px; font-size:0.92rem;">▶ استكمال الحل</button>
-            <button id="resumeFreshBtn" class="cta-btn cta-btn--ghost" type="button" style="padding:9px 18px; font-size:0.9rem;">↺ بدء محاولة جديدة</button>
+            <button id="resumeFreshBtn" class="cta-btn cta-btn--ghost" type="button" style="padding:9px 18px; font-size:0.9rem;">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 2.64-6.36" />
+                <polyline points="3 3 3 9 9 9" />
+              </svg>
+              <span>بدء محاولة جديدة</span>
+            </button>
           </div>
         </div>
 
@@ -1029,7 +1096,8 @@ html, body {
       </div>
 
       <div class="cert-showcase">
-        <img id="certPreviewImg" class="cert-preview-img" alt="شهادة التقدير من الإبداع في اللغة العربية" />
+        <div id="certLoadingState" class="cert-loading-state">✨ جاري تجهيز الشهادة...</div>
+        <img id="certPreviewImg" class="cert-preview-img" alt="شهادة التقدير من الإبداع في اللغة العربية" hidden style="display:none;" />
       </div>
 
       <div class="result-actions">
@@ -1040,14 +1108,20 @@ html, body {
 
       <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
         <button id="reviewAllBtn" class="cta-btn cta-btn--ghost" type="button" style="padding:9px 18px; font-size:0.88rem;" hidden>📋 عرض جميع الأسئلة والتعليلات</button>
-        <button id="retryHomeworkBtn" class="cta-btn cta-btn--ghost" type="button" style="padding:9px 18px; font-size:0.88rem;">↻ إعادة حل الواجب</button>
+        <button id="retryHomeworkBtn" class="cta-btn cta-btn--ghost" type="button" style="padding:9px 18px; font-size:0.88rem;">
+          <svg class="btn-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>إعادة حل الواجب</span>
+        </button>
       </div>
 
       <div id="mistakesBox" class="mistakes-box" hidden></div>
     </section>
   </main>
 
-  <script id="homeworkPayload" type="application/json">{"id":"hw_1796407558916","exportVersion":"mx9aphxf","brand":"الإبداع في اللغة العربية","teacher":"أ/ أسامة السنوسي","phone":"+201060549527","whatsappNumber":"201060549527","title":"واجب: أقسام الكلمة الثلاثة (الاسم - الفعل - الحرف)","gradeOrCourse":"موسوعة الإبداع في النحو","settings":{"passingScore":60,"timeLimitMinutes":0,"shuffleQuestions":false,"shuffleOptions":false,"rationaleTiming":"immediate","brandMode":"auto"},"questions":[{"id":"q_1796407590274_7s9ig","q":"« ولما أصفْ كأساً ولم أبكِ منزلاً ✦ ولم أنتحلْ فخراً ولم أتنبلِ » — ١- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["أصف","فخراً","أنتحل","أبكِ"],"answerIndex":1,"rationale":"(فخراً) اسم لقبوله التنوين بالفتح، أما (أصف، أبك، أنتحل) فأفعال مضارعة مجزومة."},{"id":"q_1796407590274_7qz10","q":"« إذا ما أنتَ أخلصتَ العبادة ✦ ستحظى بين قومك بالريادة » — ٢- أي من الكلمات التالية تعتبر فعلاً مضارعاً في البيت:","verse":"","options":["أنت","أخلصت","ستحظى","الريادة"],"answerIndex":2,"rationale":"(ستحظى) فعل مضارع لدخول سين الاستقبال عليه."},{"id":"q_1796407590274_ypmbz","q":"« فكوني أمتي نجماً تسامى ✦ بحبِّ اللهِ إن تبغي السيادة » — ٣- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حب","تسامى","كوني","تبغي"],"answerIndex":0,"rationale":"(حب) اسم لدخول حرف الجر (الباء) عليه وإضافته للفظ الجلالة."},{"id":"q_1796407590274_kknf3","q":"« الكونُ زُفَّ ببهجةٍ أن أبشروا ✦ فالنورُ أضحى بينكم إنسانا » — ٤- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["زف","أضحى","أبشروا","بهجة"],"answerIndex":3,"rationale":"(بهجة) اسم لقبوله حرف الجر الباء والتنوين والتاء المربوطة."},{"id":"q_1796407590274_hyd2u","q":"« يا فتاةَ الحيِّ قومي فاسمعي ✦ قصةً تقتلُ أطماعَ الهوى » — ٥- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["قومي","اسمعي","هوى","تقتل"],"answerIndex":2,"rationale":"(الهوى / هوى) اسم لقبوله (أل) التعريف والجر بالإضافة."},{"id":"q_1796407590274_iz5up","q":"« نحنُ نبكي كلَّ ميتٍ راحلٍ ✦ كيف لا نأسى على يومٍ مضى » — ٦- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["نحن","نبكي","نأسى","مضى"],"answerIndex":0,"rationale":"(نحن) ضمير متكلم منفصل، والضمائر كلها أسماء."},{"id":"q_1796407590274_sf50i","q":"« وحاولَ مني الهمُّ صبراً فلم أزلْ ✦ أدافعهُ حتى أبحتُ له صدري » — ٧- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حاول","أبحت","أدافعه","الصبر (صبراً)"],"answerIndex":3,"rationale":"(صبراً) اسم لقبوله التنوين ودخول (أل) عليه."},{"id":"q_1796407590274_roqba","q":"« أشقى البريةِ نفساً صاحبُ الهممِ ✦ وأتعسُ الخلقِ حظاً صاحبُ القلمِ » — ٨- نوع كلمة « أشقى » في البيت التالي:","verse":"","options":["فعل ماضٍ","اسم","فعل أمر","فعل مضارع"],"answerIndex":1,"rationale":"(أشقى) اسم تفضيل مضاف إلى (البرية) ويعرب مبتدأ مرفوعاً."},{"id":"q_1796407590274_op2vk","q":"« ما زلتُ أحسبُ أن الحبَّ زايلني ✦ حتى نظرتُ إليها وهي تبتسمُ » — ٩- الفعل المضارع في البيت التالي:","verse":"","options":["ما زلت","نظرت","زايلني","أحسبُ"],"answerIndex":3,"rationale":"(أحسبُ) فعل مضارع مرفوع يقبل السين (سأحسب) ولم (لم أحسب)."},{"id":"q_1796407590274_lcujb","q":"« أحسِنْ وإن لم تُجزَ حتى بالثنا ✦ أيَّ الجزاءِ الغيثُ يبغي إن همى » — ١٠- فعل الأمر في البيت التالي:","verse":"","options":["تجز","أحسنْ","يبغي","همى"],"answerIndex":1,"rationale":"(أحسِنْ) فعل أمر مبني على السكون."},{"id":"q_1796407590274_st5w0","q":"« فاعملْ لإسعادِ السوى وهنائهم ✦ إن شئتَ تسعدْ في الحياةِ وتنعما » — ١- فعل الأمر في البيت التالي:","verse":"","options":["تسعد","شئت","اعملْ","تنعم"],"answerIndex":2,"rationale":"(اعملْ) فعل أمر لدلالته على الطلب وقبوله ياء المخاطبة (اعملي)."},{"id":"q_1796407590274_m6ngb","q":"« إن كنتَ قد أخطاكَ سربالُ الغنى ✦ عاشَ ابنُ مريمَ ليس يملكُ درهما » — ٢- الفعل المضارع في البيت التالي:","verse":"","options":["يملكُ","أخطاك","عاش","كنت"],"answerIndex":0,"rationale":"(يملكُ) فعل مضارع مرفوع."},{"id":"q_1796407590274_k75y0","q":"« تركتَ النجمَ مثلكَ مستهاماً ✦ فإن تَسْهُ سها أو نمتَ ناما » — ٣- الفعل المضارع في البيت التالي:","verse":"","options":["تَسْهُ","تركت","سها","نمت"],"answerIndex":0,"rationale":"(تَسْهُ) فعل مضارع مجزوم بـ (إنْ) الشرطية وعلامة جزمه حذف حرف العلة."},{"id":"q_1796407590274_eyf1f","q":"« لا ذاقَ جفني الكرى حتى تنالَ يدي ✦ ما لا يفوزُ به غيري من الحلمِ » — ٤- الفعل الماضي في البيت التالي:","verse":"","options":["يفوزُ","تنالَ","جفني","ذاقَ"],"answerIndex":3,"rationale":"(ذاق) فعل ماضٍ يقبل تاء الفاعل (ذقتُ) وتاء التأنيث (ذاقت)."},{"id":"q_1796407590274_dy1h5","q":"« انظرْ إلى الماءِ إن البذلَ شيمتُهُ ✦ يأتي الحقولَ فيرويها ويحييها » — ٥- فعل الأمر في البيت التالي:","verse":"","options":["يأتي","انظرْ","يحييها","يرويها"],"answerIndex":1,"rationale":"(انظرْ) فعل أمر؛ لأنه دل على طلب النظر ويقبل ياء المخاطبة (انظري)."},{"id":"q_1796407590274_zsbk5","q":"« لا شيءَ يُدركُ في الدنيا بلا تعبٍ ✦ مَن اشتهى الخمرَ فليزرعْ دواليها » — ٦- الفعل الماضي في البيت التالي:","verse":"","options":["يدرك","تعب","اشتهى","ليزرع"],"answerIndex":2,"rationale":"(اشتهى) فعل ماضٍ يقبل تاء التأنيث (اشتهت) وتاء الفاعل (اشتهيتُ)."},{"id":"q_1796407590274_3wdxk","q":"« إن يكنْ علمُ الورى يشفيهمُ ✦ يا إلهي رُدَّ للناسِ الغباءْ » — ٧- فعل الأمر في البيت التالي:","verse":"","options":["يكن","ردّ","يشفيهم","علم"],"answerIndex":1,"rationale":"(رُدَّ) فعل أمر للدعاء بمعنى أرجِعْ."},{"id":"q_1796407590274_y0wrl","q":"٨- «تتقدمُ مصرُ بفضلِ أبنائِها المخلصين» — نوع كلمة (تتقدمُ) في الجملة السابقة:","verse":"","options":["فعل أمر","اسم معرب","فعل مضارع","حرف ناسخ"],"answerIndex":2,"rationale":"(تتقدمُ) فعل مضارع مرفوع يدل على الحدث في الزمن الحاضر ويقبل دخول السين وسوف ولم."},{"id":"q_1796407590274_4wdmg","q":"٩- «يَسَّرَ المعلمُ الدرسَ لطلابِه» — نوع الكلمة التي بين القوسين (يَسَّرَ):","verse":"","options":["فعل ماضٍ","فعل أمر","اسم عَلَم","فعل مضارع"],"answerIndex":0,"rationale":"(يَسَّرَ) فعل ماضٍ مبني على الفتح؛ لأنه دل على حدث في الزمن الماضي ويقبل تاء الفاعل وتاء التأنيث."}]}</script>
+  <script id="homeworkPayload" type="application/json">{"id":"hw_1796407558916","exportVersion":"mx9bk3l1","brand":"الإبداع في اللغة العربية","teacher":"أ/ أسامة السنوسي","phone":"+201060549527","whatsappNumber":"201060549527","title":"واجب: أقسام الكلمة الثلاثة (الاسم - الفعل - الحرف)","gradeOrCourse":"موسوعة الإبداع في النحو","settings":{"passingScore":60,"timeLimitMinutes":0,"shuffleQuestions":false,"shuffleOptions":false,"rationaleTiming":"immediate","brandMode":"auto"},"questions":[{"id":"q_1796407590274_7s9ig","q":"« ولما أصفْ كأساً ولم أبكِ منزلاً ✦ ولم أنتحلْ فخراً ولم أتنبلِ » — ١- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["أصف","فخراً","أنتحل","أبكِ"],"answerIndex":1,"rationale":"(فخراً) اسم لقبوله التنوين بالفتح، أما (أصف، أبك، أنتحل) فأفعال مضارعة مجزومة."},{"id":"q_1796407590274_7qz10","q":"« إذا ما أنتَ أخلصتَ العبادة ✦ ستحظى بين قومك بالريادة » — ٢- أي من الكلمات التالية تعتبر فعلاً مضارعاً في البيت:","verse":"","options":["أنت","أخلصت","ستحظى","الريادة"],"answerIndex":2,"rationale":"(ستحظى) فعل مضارع لدخول سين الاستقبال عليه."},{"id":"q_1796407590274_ypmbz","q":"« فكوني أمتي نجماً تسامى ✦ بحبِّ اللهِ إن تبغي السيادة » — ٣- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حب","تسامى","كوني","تبغي"],"answerIndex":0,"rationale":"(حب) اسم لدخول حرف الجر (الباء) عليه وإضافته للفظ الجلالة."},{"id":"q_1796407590274_kknf3","q":"« الكونُ زُفَّ ببهجةٍ أن أبشروا ✦ فالنورُ أضحى بينكم إنسانا » — ٤- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["زف","أضحى","أبشروا","بهجة"],"answerIndex":3,"rationale":"(بهجة) اسم لقبوله حرف الجر الباء والتنوين والتاء المربوطة."},{"id":"q_1796407590274_hyd2u","q":"« يا فتاةَ الحيِّ قومي فاسمعي ✦ قصةً تقتلُ أطماعَ الهوى » — ٥- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["قومي","اسمعي","هوى","تقتل"],"answerIndex":2,"rationale":"(الهوى / هوى) اسم لقبوله (أل) التعريف والجر بالإضافة."},{"id":"q_1796407590274_iz5up","q":"« نحنُ نبكي كلَّ ميتٍ راحلٍ ✦ كيف لا نأسى على يومٍ مضى » — ٦- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["نحن","نبكي","نأسى","مضى"],"answerIndex":0,"rationale":"(نحن) ضمير متكلم منفصل، والضمائر كلها أسماء."},{"id":"q_1796407590274_sf50i","q":"« وحاولَ مني الهمُّ صبراً فلم أزلْ ✦ أدافعهُ حتى أبحتُ له صدري » — ٧- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حاول","أبحت","أدافعه","الصبر (صبراً)"],"answerIndex":3,"rationale":"(صبراً) اسم لقبوله التنوين ودخول (أل) عليه."},{"id":"q_1796407590274_roqba","q":"« أشقى البريةِ نفساً صاحبُ الهممِ ✦ وأتعسُ الخلقِ حظاً صاحبُ القلمِ » — ٨- نوع كلمة « أشقى » في البيت التالي:","verse":"","options":["فعل ماضٍ","اسم","فعل أمر","فعل مضارع"],"answerIndex":1,"rationale":"(أشقى) اسم تفضيل مضاف إلى (البرية) ويعرب مبتدأ مرفوعاً."},{"id":"q_1796407590274_op2vk","q":"« ما زلتُ أحسبُ أن الحبَّ زايلني ✦ حتى نظرتُ إليها وهي تبتسمُ » — ٩- الفعل المضارع في البيت التالي:","verse":"","options":["ما زلت","نظرت","زايلني","أحسبُ"],"answerIndex":3,"rationale":"(أحسبُ) فعل مضارع مرفوع يقبل السين (سأحسب) ولم (لم أحسب)."},{"id":"q_1796407590274_lcujb","q":"« أحسِنْ وإن لم تُجزَ حتى بالثنا ✦ أيَّ الجزاءِ الغيثُ يبغي إن همى » — ١٠- فعل الأمر في البيت التالي:","verse":"","options":["تجز","أحسنْ","يبغي","همى"],"answerIndex":1,"rationale":"(أحسِنْ) فعل أمر مبني على السكون."},{"id":"q_1796407590274_st5w0","q":"« فاعملْ لإسعادِ السوى وهنائهم ✦ إن شئتَ تسعدْ في الحياةِ وتنعما » — ١- فعل الأمر في البيت التالي:","verse":"","options":["تسعد","شئت","اعملْ","تنعم"],"answerIndex":2,"rationale":"(اعملْ) فعل أمر لدلالته على الطلب وقبوله ياء المخاطبة (اعملي)."},{"id":"q_1796407590274_m6ngb","q":"« إن كنتَ قد أخطاكَ سربالُ الغنى ✦ عاشَ ابنُ مريمَ ليس يملكُ درهما » — ٢- الفعل المضارع في البيت التالي:","verse":"","options":["يملكُ","أخطاك","عاش","كنت"],"answerIndex":0,"rationale":"(يملكُ) فعل مضارع مرفوع."},{"id":"q_1796407590274_k75y0","q":"« تركتَ النجمَ مثلكَ مستهاماً ✦ فإن تَسْهُ سها أو نمتَ ناما » — ٣- الفعل المضارع في البيت التالي:","verse":"","options":["تَسْهُ","تركت","سها","نمت"],"answerIndex":0,"rationale":"(تَسْهُ) فعل مضارع مجزوم بـ (إنْ) الشرطية وعلامة جزمه حذف حرف العلة."},{"id":"q_1796407590274_eyf1f","q":"« لا ذاقَ جفني الكرى حتى تنالَ يدي ✦ ما لا يفوزُ به غيري من الحلمِ » — ٤- الفعل الماضي في البيت التالي:","verse":"","options":["يفوزُ","تنالَ","جفني","ذاقَ"],"answerIndex":3,"rationale":"(ذاق) فعل ماضٍ يقبل تاء الفاعل (ذقتُ) وتاء التأنيث (ذاقت)."},{"id":"q_1796407590274_dy1h5","q":"« انظرْ إلى الماءِ إن البذلَ شيمتُهُ ✦ يأتي الحقولَ فيرويها ويحييها » — ٥- فعل الأمر في البيت التالي:","verse":"","options":["يأتي","انظرْ","يحييها","يرويها"],"answerIndex":1,"rationale":"(انظرْ) فعل أمر؛ لأنه دل على طلب النظر ويقبل ياء المخاطبة (انظري)."},{"id":"q_1796407590274_zsbk5","q":"« لا شيءَ يُدركُ في الدنيا بلا تعبٍ ✦ مَن اشتهى الخمرَ فليزرعْ دواليها » — ٦- الفعل الماضي في البيت التالي:","verse":"","options":["يدرك","تعب","اشتهى","ليزرع"],"answerIndex":2,"rationale":"(اشتهى) فعل ماضٍ يقبل تاء التأنيث (اشتهت) وتاء الفاعل (اشتهيتُ)."},{"id":"q_1796407590274_3wdxk","q":"« إن يكنْ علمُ الورى يشفيهمُ ✦ يا إلهي رُدَّ للناسِ الغباءْ » — ٧- فعل الأمر في البيت التالي:","verse":"","options":["يكن","ردّ","يشفيهم","علم"],"answerIndex":1,"rationale":"(رُدَّ) فعل أمر للدعاء بمعنى أرجِعْ."},{"id":"q_1796407590274_y0wrl","q":"٨- «تتقدمُ مصرُ بفضلِ أبنائِها المخلصين» — نوع كلمة (تتقدمُ) في الجملة السابقة:","verse":"","options":["فعل أمر","اسم معرب","فعل مضارع","حرف ناسخ"],"answerIndex":2,"rationale":"(تتقدمُ) فعل مضارع مرفوع يدل على الحدث في الزمن الحاضر ويقبل دخول السين وسوف ولم."},{"id":"q_1796407590274_4wdmg","q":"٩- «يَسَّرَ المعلمُ الدرسَ لطلابِه» — نوع الكلمة التي بين القوسين (يَسَّرَ):","verse":"","options":["فعل ماضٍ","فعل أمر","اسم عَلَم","فعل مضارع"],"answerIndex":0,"rationale":"(يَسَّرَ) فعل ماضٍ مبني على الفتح؛ لأنه دل على حدث في الزمن الماضي ويقبل تاء الفاعل وتاء التأنيث."}]}</script>
   <script>
 (function () {
   'use strict';
@@ -1180,64 +1254,129 @@ html, body {
     return mins + ':' + secs;
   }
 
-  function formatArabicWithCoupletsHtml(rawText, explicitVerse) {
-    function formatSegment(seg) {
-      if (seg.indexOf('//') === -1) return escapeHtml(seg);
-      let intro = '';
-      let coupletRaw = seg;
-      let tail = '';
-      const pairs = [
-        /^(.*?)«([^»]*\/\/[^»]*)»(.*)$/,
-        /^(.*?)"([^"]*\/\/[^"]*)"(.*)$/,
-        /^(.*?)“([^”]*\/\/[^”]*)”(.*)$/
-      ];
-      let matched = false;
-      for (let i = 0; i < pairs.length; i += 1) {
-        const m = seg.match(pairs[i]);
-        if (m) {
-          intro = m[1].trim();
-          coupletRaw = m[2].trim();
-          tail = m[3].trim();
-          matched = true;
-          break;
-        }
-      }
-      if (!matched) {
-        const slashIdx = seg.indexOf('//');
-        const colonIdx = seg.lastIndexOf(':', slashIdx);
-        if (colonIdx !== -1) {
-          intro = seg.slice(0, colonIdx + 1).trim();
-          coupletRaw = seg.slice(colonIdx + 1).trim();
-        }
-      }
-      const splitIdx = coupletRaw.indexOf('//');
-      if (splitIdx === -1) return escapeHtml(seg);
-      const sadr = coupletRaw.slice(0, splitIdx).trim();
-      const ajuz = coupletRaw.slice(splitIdx + 2).trim();
-      if (!sadr && !ajuz) return escapeHtml(seg);
+  const STAR_SVG_HTML =
+    '<span class="verse-inline-star" aria-hidden="true">' +
+      '<svg class="verse-star-svg" viewBox="0 0 24 24" width="18" height="18" fill="none">' +
+        '<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" />' +
+      '</svg>' +
+    '</span>';
 
-      return [
-        intro ? '<span class="verse-inline-intro">' + escapeHtml(intro) + '</span>' : '',
+  function stripLeadingQuestionNumbering(text) {
+    let out = String(text || '').trim();
+    out = out.replace(/^\s*(?:س\s*)?[0-9٠-٩]{1,3}\s*[-–—.):/\\،]+\s*/u, '');
+    out = out.replace(/^\s*[-–—•\u2726]+\s*/u, '');
+    return out.trim();
+  }
+
+  function buildCoupletBoxMarkup(lineStr) {
+    const cleanLine = String(lineStr || '').trim();
+    if (!cleanLine) return '';
+    const sepMatch = cleanLine.match(/^(.*?)(?:\s*(?:\u2726|\/\/)\s*)(.*)$/);
+    if (!sepMatch) {
+      return (
         '<div class="verse-inline-couplet">' +
-          '<span class="verse-inline-sadr">' + escapeHtml(sadr) + '</span>' +
-          '<span class="verse-inline-star" aria-hidden="true">✦</span>' +
-          '<span class="verse-inline-ajuz">' + escapeHtml(ajuz) + '</span>' +
-        '</div>',
-        tail ? '<span class="verse-inline-tail">' + escapeHtml(tail) + '</span>' : ''
-      ].filter(Boolean).join('');
+          '<span class="verse-inline-sadr" style="grid-column:1 / -1; text-align:center;">' + escapeHtml(cleanLine) + '</span>' +
+        '</div>'
+      );
     }
+    const sadr = sepMatch[1].trim();
+    const ajuz = sepMatch[2].trim();
+    if (!sadr && !ajuz) return '';
+    return (
+      '<div class="verse-inline-couplet">' +
+        '<span class="verse-inline-sadr">' + escapeHtml(sadr) + '</span>' +
+        STAR_SVG_HTML +
+        '<span class="verse-inline-ajuz">' + escapeHtml(ajuz) + '</span>' +
+      '</div>'
+    );
+  }
 
-    const mainText = String(rawText || '');
-    const mainHtml = mainText.indexOf('//') !== -1
-      ? mainText.split(/\r?\n/).map(formatSegment).join('<br />')
-      : escapeHtml(mainText).replace(/\r?\n/g, '<br />');
+  function formatArabicWithCoupletsHtml(rawText, explicitVerse) {
+    const verseBlocks = [];
+    const textPieces = [];
 
     const vStr = String(explicitVerse || '').trim();
-    if (!vStr) return mainHtml;
-    const vHtml = vStr.indexOf('//') !== -1
-      ? vStr.split(/\r?\n/).map(formatSegment).join('')
-      : '<div class="verse-inline-couplet"><span class="verse-inline-sadr" style="grid-column:1 / -1; text-align:center;">' + escapeHtml(vStr) + '</span></div>';
-    return mainHtml + vHtml;
+    if (vStr) {
+      vStr.split(/\r?\n/).forEach(function (line) {
+        const box = buildCoupletBoxMarkup(line);
+        if (box) verseBlocks.push(box);
+      });
+    }
+
+    function extractQuotedCouplets(input) {
+      const quoteRx = /([«"“])([^»"”]*(?:\u2726|\/\/)[^»"”]*)[»"”]/g;
+      let lastIdx = 0;
+      const parts = [];
+      let m;
+      let found = false;
+      while ((m = quoteRx.exec(input)) !== null) {
+        found = true;
+        parts.push(input.slice(lastIdx, m.index));
+        const inner = m[2].trim();
+        inner.split(/\r?\n/).forEach(function (line) {
+          const box = buildCoupletBoxMarkup(line);
+          if (box) verseBlocks.push(box);
+        });
+        lastIdx = quoteRx.lastIndex;
+      }
+      if (!found) return { found: false, remainder: input };
+      parts.push(input.slice(lastIdx));
+      return { found: true, parts: parts };
+    }
+
+    const mainRaw = String(rawText || '').trim();
+    if (mainRaw) {
+      const quoted = extractQuotedCouplets(mainRaw);
+      if (quoted.found) {
+        let beforeText = stripLeadingQuestionNumbering(quoted.parts[0] || '');
+        const afterParts = quoted.parts.slice(1).map(function (p) { return stripLeadingQuestionNumbering(p); }).filter(Boolean);
+        let afterText = afterParts.join(' ').trim();
+
+        const isAttributionOnly = /^(?:قال|يقول|قول|من\s+قول)\s+[^:؟?!.]{1,36}[:：]?$/.test(beforeText);
+        if (beforeText && afterText && isAttributionOnly) {
+          verseBlocks.unshift('<div class="verse-inline-intro">' + escapeHtml(beforeText) + '</div>');
+          beforeText = '';
+        } else if (beforeText && !afterText) {
+          beforeText = beforeText.replace(/\s*[:：]+\s*$/, '').trim();
+        } else if (beforeText && /^[:：؟!.،\-\s]+$/.test(afterText)) {
+          const trailingPunct = afterText.indexOf('؟') !== -1 ? '؟' : '';
+          beforeText = beforeText.replace(/\s*[:：]+\s*$/, '').trim() + trailingPunct;
+          afterText = '';
+        }
+
+        if (beforeText) textPieces.push(beforeText);
+        if (afterText) textPieces.push(afterText);
+      } else {
+        const lines = mainRaw.split(/\r?\n/);
+        const cleanedLines = [];
+        lines.forEach(function (line) {
+          const tLine = line.trim();
+          if (!tLine) return;
+          if (/(\u2726|\/\/)/.test(tLine)) {
+            const box = buildCoupletBoxMarkup(tLine);
+            if (box) verseBlocks.push(box);
+          } else {
+            cleanedLines.push(tLine);
+          }
+        });
+        if (cleanedLines.length) {
+          let joined = stripLeadingQuestionNumbering(cleanedLines.join('\n'));
+          if (verseBlocks.length) {
+            joined = joined.replace(/\s*[:：]+\s*$/, '').trim();
+          }
+          if (joined) textPieces.push(joined);
+        }
+      }
+    }
+
+    const questionText = textPieces.map(stripLeadingQuestionNumbering).filter(Boolean).join(' ').trim();
+    const verseHtml = verseBlocks.length
+      ? '<div class="verse-couplet-showcase">' + verseBlocks.join('') + '</div>'
+      : '';
+    const textHtml = questionText
+      ? '<div class="q-stem-body">' + escapeHtml(questionText).replace(/\r?\n/g, '<br />') + '</div>'
+      : '';
+    return verseHtml + textHtml;
   }
 
   function computeVerificationCode(studentName, hwTitle, score, total, pct) {
@@ -1667,6 +1806,7 @@ html, body {
     resPctVal: document.getElementById('resPctVal'),
     resGradeVal: document.getElementById('resGradeVal'),
     resTimeVal: document.getElementById('resTimeVal'),
+    certLoadingState: document.getElementById('certLoadingState'),
     certPreviewImg: document.getElementById('certPreviewImg'),
     downloadCertBtn: document.getElementById('downloadCertBtn'),
     whatsappBtn: document.getElementById('whatsappBtn'),
@@ -1960,6 +2100,22 @@ html, body {
       saveState();
     }
 
+    if (els.certPreviewImg) {
+      els.certPreviewImg.onload = null;
+      els.certPreviewImg.classList.remove('is-ready');
+      els.certPreviewImg.hidden = true;
+      els.certPreviewImg.style.display = 'none';
+      els.certPreviewImg.removeAttribute('src');
+    }
+    if (els.certLoadingState) {
+      els.certLoadingState.textContent = '✨ جاري تجهيز الشهادة...';
+      els.certLoadingState.hidden = false;
+      els.certLoadingState.style.display = 'block';
+    }
+    if (els.downloadCertBtn) {
+      els.downloadCertBtn.disabled = true;
+    }
+
     showScreen('result');
 
     const total = state.preparedQuestions.length;
@@ -2002,8 +2158,36 @@ html, body {
 
     lastCertCanvas = await renderCertificateCanvas(state.studentName, HW.title, score, total, pct, gradeLabel, passed);
     try {
-      els.certPreviewImg.src = lastCertCanvas.toDataURL('image/png');
-    } catch (_) {}
+      const certDataUrl = lastCertCanvas.toDataURL('image/png');
+      const revealCertImage = function () {
+        if (els.certLoadingState) {
+          els.certLoadingState.hidden = true;
+          els.certLoadingState.style.display = 'none';
+        }
+        if (els.certPreviewImg) {
+          els.certPreviewImg.hidden = false;
+          els.certPreviewImg.style.display = 'block';
+          requestAnimationFrame(function () {
+            els.certPreviewImg.classList.add('is-ready');
+          });
+        }
+        if (els.downloadCertBtn) {
+          els.downloadCertBtn.disabled = false;
+        }
+      };
+
+      if (els.certPreviewImg) {
+        els.certPreviewImg.onload = revealCertImage;
+        els.certPreviewImg.src = certDataUrl;
+        if (els.certPreviewImg.complete && els.certPreviewImg.naturalWidth > 0) {
+          revealCertImage();
+        }
+      }
+    } catch (_) {
+      if (els.certLoadingState) {
+        els.certLoadingState.textContent = 'تعذّر عرض معاينة الشهادة على هذا الجهاز';
+      }
+    }
 
     if (passed) {
       StudioSFX.play('star');
