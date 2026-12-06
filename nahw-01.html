@@ -524,6 +524,94 @@ html, body {
   transition: width 0.35s ease;
 }
 
+.question-skill-host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.question-skill-host[hidden],
+.reading-passage-box[hidden] {
+  display: none !important;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 800;
+  border: 1px solid rgba(240, 203, 90, 0.45);
+  background: rgba(201, 162, 39, 0.16);
+  color: var(--gold-300);
+}
+
+.skill-badge--analogy {
+  background: rgba(240, 203, 90, 0.18);
+  border-color: rgba(240, 203, 90, 0.65);
+  color: #FDE68A;
+}
+
+.skill-badge--completion {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #BAE6FD;
+}
+
+.skill-badge--context_error {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.62);
+  color: #FCD34D;
+}
+
+.skill-badge--odd_word {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(192, 132, 252, 0.58);
+  color: #E9D5FF;
+}
+
+.skill-badge--reading {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.58);
+  color: #6EE7B7;
+}
+
+.reading-passage-box {
+  margin-bottom: 16px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: rgba(7, 19, 36, 0.72);
+  border: 1.5px solid rgba(16, 185, 129, 0.42);
+  box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.15);
+}
+
+.reading-passage-box__head {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #6EE7B7;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reading-passage-box__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 2.3vw, 1.24rem);
+  line-height: 1.88;
+  color: #F1F5F9;
+  white-space: pre-line;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-left: 6px;
+}
+
 .question-stem {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1056,6 +1144,8 @@ html, body {
         <div id="progressFill" class="progress-fill"></div>
       </div>
 
+      <div id="questionSkillHost" class="question-skill-host" hidden></div>
+      <div id="readingPassageBox" class="reading-passage-box" hidden></div>
       <div id="questionStem" class="question-stem"></div>
       <div id="optionsGrid" class="options-grid"></div>
 
@@ -1121,7 +1211,7 @@ html, body {
     </section>
   </main>
 
-  <script id="homeworkPayload" type="application/json">{"id":"hw_1796407558916","exportVersion":"mx9bk3l1","brand":"الإبداع في اللغة العربية","teacher":"أ/ أسامة السنوسي","phone":"+201060549527","whatsappNumber":"201060549527","title":"واجب: أقسام الكلمة الثلاثة (الاسم - الفعل - الحرف)","gradeOrCourse":"موسوعة الإبداع في النحو","settings":{"passingScore":60,"timeLimitMinutes":0,"shuffleQuestions":false,"shuffleOptions":false,"rationaleTiming":"immediate","brandMode":"auto"},"questions":[{"id":"q_1796407590274_7s9ig","q":"« ولما أصفْ كأساً ولم أبكِ منزلاً ✦ ولم أنتحلْ فخراً ولم أتنبلِ » — ١- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["أصف","فخراً","أنتحل","أبكِ"],"answerIndex":1,"rationale":"(فخراً) اسم لقبوله التنوين بالفتح، أما (أصف، أبك، أنتحل) فأفعال مضارعة مجزومة."},{"id":"q_1796407590274_7qz10","q":"« إذا ما أنتَ أخلصتَ العبادة ✦ ستحظى بين قومك بالريادة » — ٢- أي من الكلمات التالية تعتبر فعلاً مضارعاً في البيت:","verse":"","options":["أنت","أخلصت","ستحظى","الريادة"],"answerIndex":2,"rationale":"(ستحظى) فعل مضارع لدخول سين الاستقبال عليه."},{"id":"q_1796407590274_ypmbz","q":"« فكوني أمتي نجماً تسامى ✦ بحبِّ اللهِ إن تبغي السيادة » — ٣- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حب","تسامى","كوني","تبغي"],"answerIndex":0,"rationale":"(حب) اسم لدخول حرف الجر (الباء) عليه وإضافته للفظ الجلالة."},{"id":"q_1796407590274_kknf3","q":"« الكونُ زُفَّ ببهجةٍ أن أبشروا ✦ فالنورُ أضحى بينكم إنسانا » — ٤- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["زف","أضحى","أبشروا","بهجة"],"answerIndex":3,"rationale":"(بهجة) اسم لقبوله حرف الجر الباء والتنوين والتاء المربوطة."},{"id":"q_1796407590274_hyd2u","q":"« يا فتاةَ الحيِّ قومي فاسمعي ✦ قصةً تقتلُ أطماعَ الهوى » — ٥- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["قومي","اسمعي","هوى","تقتل"],"answerIndex":2,"rationale":"(الهوى / هوى) اسم لقبوله (أل) التعريف والجر بالإضافة."},{"id":"q_1796407590274_iz5up","q":"« نحنُ نبكي كلَّ ميتٍ راحلٍ ✦ كيف لا نأسى على يومٍ مضى » — ٦- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["نحن","نبكي","نأسى","مضى"],"answerIndex":0,"rationale":"(نحن) ضمير متكلم منفصل، والضمائر كلها أسماء."},{"id":"q_1796407590274_sf50i","q":"« وحاولَ مني الهمُّ صبراً فلم أزلْ ✦ أدافعهُ حتى أبحتُ له صدري » — ٧- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حاول","أبحت","أدافعه","الصبر (صبراً)"],"answerIndex":3,"rationale":"(صبراً) اسم لقبوله التنوين ودخول (أل) عليه."},{"id":"q_1796407590274_roqba","q":"« أشقى البريةِ نفساً صاحبُ الهممِ ✦ وأتعسُ الخلقِ حظاً صاحبُ القلمِ » — ٨- نوع كلمة « أشقى » في البيت التالي:","verse":"","options":["فعل ماضٍ","اسم","فعل أمر","فعل مضارع"],"answerIndex":1,"rationale":"(أشقى) اسم تفضيل مضاف إلى (البرية) ويعرب مبتدأ مرفوعاً."},{"id":"q_1796407590274_op2vk","q":"« ما زلتُ أحسبُ أن الحبَّ زايلني ✦ حتى نظرتُ إليها وهي تبتسمُ » — ٩- الفعل المضارع في البيت التالي:","verse":"","options":["ما زلت","نظرت","زايلني","أحسبُ"],"answerIndex":3,"rationale":"(أحسبُ) فعل مضارع مرفوع يقبل السين (سأحسب) ولم (لم أحسب)."},{"id":"q_1796407590274_lcujb","q":"« أحسِنْ وإن لم تُجزَ حتى بالثنا ✦ أيَّ الجزاءِ الغيثُ يبغي إن همى » — ١٠- فعل الأمر في البيت التالي:","verse":"","options":["تجز","أحسنْ","يبغي","همى"],"answerIndex":1,"rationale":"(أحسِنْ) فعل أمر مبني على السكون."},{"id":"q_1796407590274_st5w0","q":"« فاعملْ لإسعادِ السوى وهنائهم ✦ إن شئتَ تسعدْ في الحياةِ وتنعما » — ١- فعل الأمر في البيت التالي:","verse":"","options":["تسعد","شئت","اعملْ","تنعم"],"answerIndex":2,"rationale":"(اعملْ) فعل أمر لدلالته على الطلب وقبوله ياء المخاطبة (اعملي)."},{"id":"q_1796407590274_m6ngb","q":"« إن كنتَ قد أخطاكَ سربالُ الغنى ✦ عاشَ ابنُ مريمَ ليس يملكُ درهما » — ٢- الفعل المضارع في البيت التالي:","verse":"","options":["يملكُ","أخطاك","عاش","كنت"],"answerIndex":0,"rationale":"(يملكُ) فعل مضارع مرفوع."},{"id":"q_1796407590274_k75y0","q":"« تركتَ النجمَ مثلكَ مستهاماً ✦ فإن تَسْهُ سها أو نمتَ ناما » — ٣- الفعل المضارع في البيت التالي:","verse":"","options":["تَسْهُ","تركت","سها","نمت"],"answerIndex":0,"rationale":"(تَسْهُ) فعل مضارع مجزوم بـ (إنْ) الشرطية وعلامة جزمه حذف حرف العلة."},{"id":"q_1796407590274_eyf1f","q":"« لا ذاقَ جفني الكرى حتى تنالَ يدي ✦ ما لا يفوزُ به غيري من الحلمِ » — ٤- الفعل الماضي في البيت التالي:","verse":"","options":["يفوزُ","تنالَ","جفني","ذاقَ"],"answerIndex":3,"rationale":"(ذاق) فعل ماضٍ يقبل تاء الفاعل (ذقتُ) وتاء التأنيث (ذاقت)."},{"id":"q_1796407590274_dy1h5","q":"« انظرْ إلى الماءِ إن البذلَ شيمتُهُ ✦ يأتي الحقولَ فيرويها ويحييها » — ٥- فعل الأمر في البيت التالي:","verse":"","options":["يأتي","انظرْ","يحييها","يرويها"],"answerIndex":1,"rationale":"(انظرْ) فعل أمر؛ لأنه دل على طلب النظر ويقبل ياء المخاطبة (انظري)."},{"id":"q_1796407590274_zsbk5","q":"« لا شيءَ يُدركُ في الدنيا بلا تعبٍ ✦ مَن اشتهى الخمرَ فليزرعْ دواليها » — ٦- الفعل الماضي في البيت التالي:","verse":"","options":["يدرك","تعب","اشتهى","ليزرع"],"answerIndex":2,"rationale":"(اشتهى) فعل ماضٍ يقبل تاء التأنيث (اشتهت) وتاء الفاعل (اشتهيتُ)."},{"id":"q_1796407590274_3wdxk","q":"« إن يكنْ علمُ الورى يشفيهمُ ✦ يا إلهي رُدَّ للناسِ الغباءْ » — ٧- فعل الأمر في البيت التالي:","verse":"","options":["يكن","ردّ","يشفيهم","علم"],"answerIndex":1,"rationale":"(رُدَّ) فعل أمر للدعاء بمعنى أرجِعْ."},{"id":"q_1796407590274_y0wrl","q":"٨- «تتقدمُ مصرُ بفضلِ أبنائِها المخلصين» — نوع كلمة (تتقدمُ) في الجملة السابقة:","verse":"","options":["فعل أمر","اسم معرب","فعل مضارع","حرف ناسخ"],"answerIndex":2,"rationale":"(تتقدمُ) فعل مضارع مرفوع يدل على الحدث في الزمن الحاضر ويقبل دخول السين وسوف ولم."},{"id":"q_1796407590274_4wdmg","q":"٩- «يَسَّرَ المعلمُ الدرسَ لطلابِه» — نوع الكلمة التي بين القوسين (يَسَّرَ):","verse":"","options":["فعل ماضٍ","فعل أمر","اسم عَلَم","فعل مضارع"],"answerIndex":0,"rationale":"(يَسَّرَ) فعل ماضٍ مبني على الفتح؛ لأنه دل على حدث في الزمن الماضي ويقبل تاء الفاعل وتاء التأنيث."}]}</script>
+  <script id="homeworkPayload" type="application/json">{"id":"hw_1796407558916","exportVersion":"mxbzwicc","brand":"الإبداع في اللغة العربية","isQudurat":false,"teacher":"أ/ أسامة السنوسي","phone":"+201060549527","whatsappNumber":"201060549527","title":"واجب: أقسام الكلمة الثلاثة (الاسم - الفعل - الحرف)","gradeOrCourse":"موسوعة الإبداع في النحو","settings":{"passingScore":60,"timeLimitMinutes":0,"shuffleQuestions":false,"shuffleOptions":false,"rationaleTiming":"immediate","brandMode":"auto"},"passages":{},"questions":[{"id":"q_1796407590274_7s9ig","q":"« ولما أصفْ كأساً ولم أبكِ منزلاً ✦ ولم أنتحلْ فخراً ولم أتنبلِ » — ١- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["أصف","فخراً","أنتحل","أبكِ"],"answerIndex":1,"rationale":"(فخراً) اسم لقبوله التنوين بالفتح، أما (أصف، أبك، أنتحل) فأفعال مضارعة مجزومة."},{"id":"q_1796407590274_7qz10","q":"« إذا ما أنتَ أخلصتَ العبادة ✦ ستحظى بين قومك بالريادة » — ٢- أي من الكلمات التالية تعتبر فعلاً مضارعاً في البيت:","verse":"","options":["أنت","أخلصت","ستحظى","الريادة"],"answerIndex":2,"rationale":"(ستحظى) فعل مضارع لدخول سين الاستقبال عليه."},{"id":"q_1796407590274_ypmbz","q":"« فكوني أمتي نجماً تسامى ✦ بحبِّ اللهِ إن تبغي السيادة » — ٣- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حب","تسامى","كوني","تبغي"],"answerIndex":0,"rationale":"(حب) اسم لدخول حرف الجر (الباء) عليه وإضافته للفظ الجلالة."},{"id":"q_1796407590274_kknf3","q":"« الكونُ زُفَّ ببهجةٍ أن أبشروا ✦ فالنورُ أضحى بينكم إنسانا » — ٤- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["زف","أضحى","أبشروا","بهجة"],"answerIndex":3,"rationale":"(بهجة) اسم لقبوله حرف الجر الباء والتنوين والتاء المربوطة."},{"id":"q_1796407590274_hyd2u","q":"« يا فتاةَ الحيِّ قومي فاسمعي ✦ قصةً تقتلُ أطماعَ الهوى » — ٥- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["قومي","اسمعي","هوى","تقتل"],"answerIndex":2,"rationale":"(الهوى / هوى) اسم لقبوله (أل) التعريف والجر بالإضافة."},{"id":"q_1796407590274_iz5up","q":"« نحنُ نبكي كلَّ ميتٍ راحلٍ ✦ كيف لا نأسى على يومٍ مضى » — ٦- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["نحن","نبكي","نأسى","مضى"],"answerIndex":0,"rationale":"(نحن) ضمير متكلم منفصل، والضمائر كلها أسماء."},{"id":"q_1796407590274_sf50i","q":"« وحاولَ مني الهمُّ صبراً فلم أزلْ ✦ أدافعهُ حتى أبحتُ له صدري » — ٧- أي من الكلمات التالية تعتبر اسماً في البيت:","verse":"","options":["حاول","أبحت","أدافعه","الصبر (صبراً)"],"answerIndex":3,"rationale":"(صبراً) اسم لقبوله التنوين ودخول (أل) عليه."},{"id":"q_1796407590274_roqba","q":"« أشقى البريةِ نفساً صاحبُ الهممِ ✦ وأتعسُ الخلقِ حظاً صاحبُ القلمِ » — ٨- نوع كلمة « أشقى » في البيت السابق:","verse":"","options":["فعل ماضٍ","اسم","فعل أمر","فعل مضارع"],"answerIndex":1,"rationale":"(أشقى) اسم تفضيل مضاف إلى (البرية) ويعرب مبتدأ مرفوعاً."},{"id":"q_1796407590274_op2vk","q":"« ما زلتُ أحسبُ أن الحبَّ زايلني ✦ حتى نظرتُ إليها وهي تبتسمُ » — ٩- الفعل المضارع في البيت السابق:","verse":"","options":["ما زلت","نظرت","زايلني","أحسبُ"],"answerIndex":3,"rationale":"(أحسبُ) فعل مضارع مرفوع يقبل السين (سأحسب) ولم (لم أحسب)."},{"id":"q_1796407590274_lcujb","q":"« أحسِنْ وإن لم تُجزَ حتى بالثنا ✦ أيَّ الجزاءِ الغيثُ يبغي إن همى » — ١٠- فعل الأمر في البيت السابق:","verse":"","options":["تجز","أحسنْ","يبغي","همى"],"answerIndex":1,"rationale":"(أحسِنْ) فعل أمر مبني على السكون."},{"id":"q_1796407590274_st5w0","q":"« فاعملْ لإسعادِ السوى وهنائهم ✦ إن شئتَ تسعدْ في الحياةِ وتنعما » — ١١- فعل الأمر في البيت السابق:","verse":"","options":["تسعد","شئت","اعملْ","تنعم"],"answerIndex":2,"rationale":"(اعملْ) فعل أمر لدلالته على الطلب وقبوله ياء المخاطبة (اعملي)."},{"id":"q_1796407590274_m6ngb","q":"« إن كنتَ قد أخطاكَ سربالُ الغنى ✦ عاشَ ابنُ مريمَ ليس يملكُ درهما » — ١٢- الفعل المضارع في البيت السابق:","verse":"","options":["يملكُ","أخطاك","عاش","كنت"],"answerIndex":0,"rationale":"(يملكُ) فعل مضارع مرفوع."},{"id":"q_1796407590274_k75y0","q":"« تركتَ النجمَ مثلكَ مستهاماً ✦ فإن تَسْهُ سها أو نمتَ ناما » — ١٣- الفعل المضارع في البيت السابق:","verse":"","options":["تَسْهُ","تركت","سها","نمت"],"answerIndex":0,"rationale":"(تَسْهُ) فعل مضارع مجزوم بـ (إنْ) الشرطية وعلامة جزمه حذف حرف العلة."},{"id":"q_1796407590274_eyf1f","q":"« لا ذاقَ جفني الكرى حتى تنالَ يدي ✦ ما لا يفوزُ به غيري من الحلمِ » — ١٤- الفعل الماضي في البيت السابق:","verse":"","options":["يفوزُ","تنالَ","جفني","ذاقَ"],"answerIndex":3,"rationale":"(ذاق) فعل ماضٍ يقبل تاء الفاعل (ذقتُ) وتاء التأنيث (ذاقت)."},{"id":"q_1796407590274_dy1h5","q":"« انظرْ إلى الماءِ إن البذلَ شيمتُهُ ✦ يأتي الحقولَ فيرويها ويحييها » — ١٥- فعل الأمر في البيت السابق:","verse":"","options":["يأتي","انظرْ","يحييها","يرويها"],"answerIndex":1,"rationale":"(انظرْ) فعل أمر؛ لأنه دل على طلب النظر ويقبل ياء المخاطبة (انظري)."},{"id":"q_1796407590274_zsbk5","q":"« لا شيءَ يُدركُ في الدنيا بلا تعبٍ ✦ مَن اشتهى الخمرَ فليزرعْ دواليها » — ١٦- الفعل الماضي في البيت السابق:","verse":"","options":["يدرك","تعب","اشتهى","ليزرع"],"answerIndex":2,"rationale":"(اشتهى) فعل ماضٍ يقبل تاء التأنيث (اشتهت) وتاء الفاعل (اشتهيتُ)."},{"id":"q_1796407590274_3wdxk","q":"« إن يكنْ علمُ الورى يشفيهمُ ✦ يا إلهي رُدَّ للناسِ الغباءْ » — ١٧- فعل الأمر في البيت السابق:","verse":"","options":["يكن","ردّ","يشفيهم","علم"],"answerIndex":1,"rationale":"(رُدَّ) فعل أمر للدعاء بمعنى أرجِعْ."},{"id":"q_1796407590274_y0wrl","q":"١٨- «تتقدمُ مصرُ بفضلِ أبنائِها المخلصين» — نوع كلمة (تتقدمُ) في الجملة السابقة:","verse":"","options":["فعل أمر","اسم معرب","فعل مضارع","حرف ناسخ"],"answerIndex":2,"rationale":"(تتقدمُ) فعل مضارع مرفوع يدل على الحدث في الزمن الحاضر ويقبل دخول السين وسوف ولم."},{"id":"q_1796407590274_4wdmg","q":"١٩- «يَسَّرَ المعلمُ الدرسَ لطلابِه» — نوع الكلمة التي بين القوسين (يَسَّرَ):","verse":"","options":["فعل ماضٍ","فعل أمر","اسم عَلَم","فعل مضارع"],"answerIndex":0,"rationale":"(يَسَّرَ) فعل ماضٍ مبني على الفتح؛ لأنه دل على حدث في الزمن الماضي ويقبل تاء الفاعل وتاء التأنيث."}]}</script>
   <script>
 (function () {
   'use strict';
@@ -1414,26 +1504,92 @@ html, body {
     return copy;
   }
 
+  const STUDENT_QUDURAT_SKILLS = {
+    analogy: { type: 'analogy', label: 'التناظر اللفظي' },
+    completion: { type: 'completion', label: 'إكمال الجمل' },
+    context_error: { type: 'context_error', label: 'الخطأ السياقي' },
+    odd_word: { type: 'odd_word', label: 'المفردة الشاذة' },
+    reading: { type: 'reading', label: 'استيعاب المقروء' }
+  };
+
+  function resolveQuestionSkill(q) {
+    if (q && q.skillType && STUDENT_QUDURAT_SKILLS[q.skillType]) {
+      return { type: q.skillType, label: q.skillLabel || STUDENT_QUDURAT_SKILLS[q.skillType].label };
+    }
+    if (!HW.isQudurat && String(HW.brand || '').indexOf('القدرات') === -1) {
+      return null;
+    }
+    const s = String((q && q.q) || '').trim();
+    if (/اختر الزوج المماثل|التناظر اللفظي|^«[^»]+:[^»]+»/.test(s)) return STUDENT_QUDURAT_SKILLS.analogy;
+    if (/أكمل الجملة|إكمال الجمل|\.{3,}|…{2,}|_{3,}/.test(s)) return STUDENT_QUDURAT_SKILLS.completion;
+    if (/الخطأ السياقي|الكلمة المخالفة/.test(s)) return STUDENT_QUDURAT_SKILLS.context_error;
+    if (/المفردة الشاذة|أي الآتي مختلف|اختر المفردة الشاذة|الكلمة المختلفة/.test(s)) return STUDENT_QUDURAT_SKILLS.odd_word;
+    if ((q && (q.passage || q.passageId)) || /يُفهم من|يفهم من|من النص|في النص|من الفقرة|نستنبط من|علاقة جملة|الفقرة السابقة|القطعة|عنوان للنص|العنوان المناسب|مع النص|مقولة|تدل الجملة|المقصود بـ|مرجع الضمير/.test(s)) {
+      return STUDENT_QUDURAT_SKILLS.reading;
+    }
+    return null;
+  }
+
+  function resolveQuestionPassage(q) {
+    if (!q) return '';
+    if (q.passage) return String(q.passage);
+    if (q.passageId && HW.passages && HW.passages[q.passageId]) {
+      return String(HW.passages[q.passageId]);
+    }
+    return '';
+  }
+
   function buildPreparedQuestions() {
-    let list = (HW.questions || []).map(function (q, originalIdx) {
+    const rawPrepared = (HW.questions || []).map(function (q, originalIdx) {
       const indexedOpts = (q.options || []).map(function (text, idx) {
         return { text: text, isCorrect: idx === q.answerIndex };
       });
       const finalOpts = HW.settings.shuffleOptions ? shuffleArray(indexedOpts) : indexedOpts;
       const newAnswerIndex = Math.max(0, finalOpts.findIndex(function (o) { return o.isCorrect; }));
+      const skill = resolveQuestionSkill(q);
       return {
         id: q.id || ('q_' + originalIdx),
         q: q.q,
         verse: q.verse || '',
         options: finalOpts.map(function (o) { return o.text; }),
         answerIndex: newAnswerIndex,
-        rationale: q.rationale || ''
+        rationale: q.rationale || '',
+        skillType: skill ? skill.type : '',
+        skillLabel: skill ? skill.label : '',
+        passageId: q.passageId || '',
+        passage: q.passage || '',
+        passageHeading: q.passageHeading || ''
       };
     });
-    if (HW.settings.shuffleQuestions) {
-      list = shuffleArray(list);
+
+    if (!HW.settings.shuffleQuestions) {
+      return rawPrepared;
     }
-    return list;
+
+    // حماية أسئلة قطعة استيعاب المقروء من التبعثر عند خلط الأسئلة
+    const blocks = [];
+    const passageBlockById = {};
+    for (let i = 0; i < rawPrepared.length; i += 1) {
+      const item = rawPrepared[i];
+      if (item.passageId) {
+        if (!passageBlockById[item.passageId]) {
+          const grp = [];
+          passageBlockById[item.passageId] = grp;
+          blocks.push(grp);
+        }
+        passageBlockById[item.passageId].push(item);
+      } else {
+        blocks.push([item]);
+      }
+    }
+    const shuffledBlocks = shuffleArray(blocks);
+    const out = [];
+    for (let b = 0; b < shuffledBlocks.length; b += 1) {
+      for (let j = 0; j < shuffledBlocks[b].length; j += 1) {
+        out.push(shuffledBlocks[b][j]);
+      }
+    }
+    return out;
   }
 
   /* ========================================================================
@@ -1792,6 +1948,8 @@ html, body {
     hudTimer: document.getElementById('hudTimer'),
     progressFill: document.getElementById('progressFill'),
     questionStem: document.getElementById('questionStem'),
+    questionSkillHost: document.getElementById('questionSkillHost'),
+    readingPassageBox: document.getElementById('readingPassageBox'),
     optionsGrid: document.getElementById('optionsGrid'),
     feedbackCard: document.getElementById('feedbackCard'),
     feedbackStatus: document.getElementById('feedbackStatus'),
@@ -1948,6 +2106,33 @@ html, body {
     const pctBar = Math.round(((state.currentIdx + (isAnswered ? 1 : 0)) / Math.max(1, total)) * 100);
     els.progressFill.style.width = pctBar + '%';
 
+    const skillInfo = resolveQuestionSkill(q);
+    if (els.questionSkillHost) {
+      if (skillInfo && skillInfo.label) {
+        els.questionSkillHost.hidden = false;
+        els.questionSkillHost.innerHTML =
+          '<span class="skill-badge skill-badge--' + escapeHtml(skillInfo.type || 'analogy') + '">' +
+            escapeHtml(skillInfo.label) +
+          '</span>';
+      } else {
+        els.questionSkillHost.hidden = true;
+        els.questionSkillHost.innerHTML = '';
+      }
+    }
+
+    const passageText = resolveQuestionPassage(q);
+    if (els.readingPassageBox) {
+      if (passageText) {
+        els.readingPassageBox.hidden = false;
+        els.readingPassageBox.innerHTML =
+          '<div class="reading-passage-box__head">📖 نص الاستيعاب المقروء</div>' +
+          '<div class="reading-passage-box__text">' + escapeHtml(passageText) + '</div>';
+      } else {
+        els.readingPassageBox.hidden = true;
+        els.readingPassageBox.innerHTML = '';
+      }
+    }
+
     els.questionStem.innerHTML = formatArabicWithCoupletsHtml(q.q, q.verse);
 
     els.optionsGrid.innerHTML = q.options.map(function (optText, idx) {
@@ -2068,10 +2253,18 @@ html, body {
         : 'لم تُختر إجابة';
       const rightText = '(' + LETTERS[q.answerIndex] + ') ' + (q.options[q.answerIndex] || '');
 
+      const revSkill = resolveQuestionSkill(q);
+      const revSkillHtml = revSkill && revSkill.label
+        ? '<span class="skill-badge skill-badge--' + escapeHtml(revSkill.type || 'analogy') + '" style="font-size:0.75rem; padding:3px 10px;">' + escapeHtml(revSkill.label) + '</span>'
+        : '';
+
       items.push(
         '<div class="mistake-card ' + (isCorrect ? 'is-correct-review' : '') + '">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-            '<span class="hud-pill">السؤال ' + toArabicDigits(idx + 1) + '</span>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+              '<span class="hud-pill">السؤال ' + toArabicDigits(idx + 1) + '</span>' +
+              revSkillHtml +
+            '</div>' +
             '<span style="font-weight:800; color:' + (isCorrect ? '#6EE7B7' : '#FCA5A5') + ';">' + (isCorrect ? '✓ إجابة صحيحة' : '✕ إجابة خاطئة') + '</span>' +
           '</div>' +
           '<div style="font-family:var(--font-display); font-size:1.15rem; font-weight:700; line-height:1.6;">' +
